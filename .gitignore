@@ -1,2 +1,4 @@
 scripts/roster-data.json
 node_modules/
+
+.idea/
