@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(ls:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(jq:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "Bash(npx:*)",
+      "WebSearch(*)",
+      "WebFetch(*)",
+      "Read(*)",
+      "Write(knowledge/**)",
+      "Edit(knowledge/**)",
+      "Write(CLAUDE.md)",
+      "Edit(CLAUDE.md)"
+    ]
+  },
+  "mcpServers": {
+    "mcpkmn-showdown": {
+      "command": "npx",
+      "args": ["-y", "mcpkmn-showdown"],
+      "description": "15+ tools for competitive Pokemon data — stats, Smogon sets, usage, counters, teammates, type effectiveness. Works offline from local JSON caches."
+    },
+    "pokemon-vgc-calc": {
+      "command": "npx",
+      "args": ["-y", "pokemon-vgc-calc-mcp"],
+      "description": "Damage calculator MCP wrapping @smogon/calc. Use calculateDamage tool. Always specify level: 50 for Pokemon Champions."
+    },
+    "pokeapi": {
+      "command": "npx",
+      "args": ["-y", "pokeapi-mcp-server"],
+      "description": "47 tools wrapping PokeAPI v2. Fallback for Pokemon data (evolution chains, regional forms, full stat blocks). Mainline data only."
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[rotom-dex] Web data fetched — remember to save new Pokemon Champions discoveries to /knowledge/'"
+          }
+        ]
+      }
+    ]
+  }
+}
